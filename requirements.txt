@@ -1,0 +1,3 @@
+kaggle-environments>=1.14.10
+jsonschema
+numpy
