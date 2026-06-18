@@ -3,7 +3,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 
-from agent.random_agent import act, load_deck
+from agent.heuristic_agent import act, load_deck
 
 _deck = load_deck(os.path.join(os.path.dirname(__file__), "deck.csv"))
 
