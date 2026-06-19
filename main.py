@@ -1,11 +1,17 @@
 import os
 import sys
 
-sys.path.insert(0, os.path.dirname(__file__))
+try:
+    _dir = os.path.dirname(os.path.abspath(__file__))
+except NameError:
+    for _dir in ["/kaggle_simulations/agent", "/kaggle/working", "."]:
+        if os.path.exists(os.path.join(_dir, "deck.csv")):
+            break
+sys.path.insert(0, _dir)
 
-from agent.heuristic_agent import act, load_deck
+from agent.typhlosion_agent import act, load_deck
 
-_deck = load_deck(os.path.join(os.path.dirname(__file__), "deck.csv"))
+_deck = load_deck(os.path.join(_dir, "deck.csv"))
 
 
 def agent(obs_dict: dict) -> list[int]:
